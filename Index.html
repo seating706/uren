@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Uren">
+<meta name="theme-color" content="#141210">
+<title>Urenregistratie</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* ===== PLAK HIERONDER JE WEB-APP-LINK (eindigt op /exec) ===== */
+var API_URL = 'https://script.google.com/macros/s/AKfycbwNCI7UZthrOpkLW2X-fuEP9Jt7dB2hRVk4wybgtv6Rl5HRKiHAihjwyMF8zn4wvW-2rA/exec';
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e7e4df;--panel:#fff;--ink:#141210;--mute:#6b655d;--line:#d6d1c9;--acc:#c8371e;--ok:#1d6b3a;--bad:#b3261e;--badbg:#fbe3df;--soft:#f4f2ee}
+@media(prefers-color-scheme:dark){:root{--bg:#171513;--panel:#221f1c;--ink:#f1eee9;--mute:#a59e94;--line:#38332e;--ok:#6fcf8f;--bad:#ff8a7a;--badbg:#3a1f1b;--soft:#2a2622}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:clamp(26px,6vw,34px);line-height:1.05;margin:0;font-weight:800}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 16px;cursor:pointer;font-weight:500}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+input,select,textarea{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 10px;width:100%}
+textarea{padding:10px;min-height:64px;resize:vertical}
+input:disabled,select:disabled,textarea:disabled{opacity:.65}
+label{display:block;font-size:13px;color:var(--mute)}label input,label select,label textarea{margin-top:3px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--mute);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
+.week{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:14px 14px 0 0;padding:10px}
+.week button{background:transparent;color:inherit;border-color:rgba(128,128,128,.45);min-width:44px;padding:0;font-size:20px}
+.week .lbl{flex:1;text-align:center;font-weight:700;font-size:18px;line-height:1.2}
+.week .lbl small{display:block;font-weight:400;font-size:14px;opacity:.75}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;margin-bottom:16px}
+.sum div{padding:12px;border-inline-start:1px solid var(--line)}.sum div:first-child{border:0}
+.sum span{display:block;font-size:13px;color:var(--mute)}
+.sum b{font-size:clamp(19px,5vw,26px);font-weight:800;line-height:1.15}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+@media(max-width:520px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div:nth-child(3){border:0;border-top:1px solid var(--line)}.sum div:nth-child(4){border-top:1px solid var(--line)}}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.day.red{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.dh h2{font-size:20px;margin:0;flex:1;line-height:1.1}.dh h2 small{display:block;font-size:14px;color:var(--mute);font-weight:400}
+.dh select{width:auto}
+.net{font-weight:800;font-size:22px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g3>:first-child{grid-column:1/-1}}
+.blk{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.blk h3{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.brk{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;margin-bottom:8px;align-items:end;max-width:280px}
+.unit{display:flex;align-items:center;gap:6px;margin-top:3px}.unit input{margin:0}.unit em{font-style:normal;color:var(--mute)}
+.qb{display:flex;flex-wrap:wrap;gap:6px}.qb button{flex:1;min-width:70px;padding:0 8px}
+.tt{font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.brk button{padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{flex:1;min-width:90px;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:15px;cursor:pointer}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.chk{margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.chk li{padding:6px 10px;border-radius:8px;margin-top:4px;background:var(--soft)}
+.chk .e{color:var(--bad);background:var(--badbg)}.chk .h{color:var(--mute)}
+.cnt{text-align:end;font-size:12px;color:var(--mute)}
+.rule{font-size:13px;color:var(--mute);margin:0 0 10px}
+.bar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);padding:10px 0;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Urenregistratie</h1><div class="muted">Chauffeurs · maandag t/m vrijdag</div></div>
+    <div id="who" class="muted" style="text-align:end"></div>
+  </header>
+
+  <section id="login" class="card" hidden>
+    <h2 style="margin:0 0 12px;font-size:20px">Inloggen</h2>
+    <div class="g2">
+      <label>Naam<select id="lname"></select></label>
+      <label>Pincode<input id="lpin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6"></label>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;margin:12px 0;color:var(--ink);font-size:15px"><input id="lrem" type="checkbox" checked style="width:22px;min-height:22px;margin:0"> Onthoud mij op dit toestel</label>
+    <button class="pri" id="lgo" style="width:100%">Inloggen</button>
+    <div class="err" id="lerr"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="week">
+      <button id="prev" aria-label="Vorige week">‹</button>
+      <div class="lbl" id="wlbl"></div>
+      <button id="next" aria-label="Volgende week">›</button>
+    </div>
+    <div class="sum" id="sum"></div>
+    <p class="rule">Tijden typ je gewoon met cijfers, bijvoorbeeld 0730 of 7:30. Pauzes vul je in minuten in. Pauzeregel (rijtijd): na 4,5 uur rijden minimaal 45 min pauze; na 9 uur rijden in totaal 90 min. Pauzes korter dan 15 min tellen niet mee voor de controle. Rode meldingen zijn een waarschuwing: je kunt de week toch indienen.</p>
+    <div id="days"></div>
+    <div class="bar"><span class="muted" id="saved"></span><button class="pri" id="submit"></button></div>
+  </section>
+
+  <div id="boot" class="card muted">Laden…</div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ARGS={getInit:[],login:['name','pin'],getWeek:['name','pin','week'],saveWeek:['name','pin','week','monday','days','submitted']};
+const ACT={getInit:'init',login:'login',getWeek:'getWeek',saveWeek:'saveWeek'};
+function run(f,...a){
+  if(window.google&&google.script&&google.script.run)return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[f](...a));
+  const body={action:ACT[f]};ARGS[f].forEach((k,i)=>body[k]=a[i]);
+  return fetch(API_URL+'?api='+encodeURIComponent(JSON.stringify(body)),{keepalive:f==='saveWeek'}).then(r=>r.text()).then(t=>{let j;
+    try{j=JSON.parse(t)}catch(_){const d=new DOMParser().parseFromString(t,'text/html');throw new Error('Google gaf geen gegevens terug: '+((d.title||'')+' '+(d.body?d.body.textContent:'')).replace(/\s+/g,' ').trim().slice(0,160))}
+    if(!j.ok)throw new Error(j.error);return j.data})}
+const normT=v=>{v=String(v||'').trim().replace(/[.,;h ]/g,':');if(!v)return '';let h,m;
+  if(v.includes(':')){[h,m]=v.split(':');m=m||'0'}else if(/^\d+$/.test(v)){if(v.length<=2){h=v;m='0'}else{h=v.slice(0,-2);m=v.slice(-2)}}else return v;
+  h=+h;m=+m;if(isNaN(h)||isNaN(m)||h>23||m>59||String(m).length>2)return v;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+const validT=v=>!v||/^\d{2}:\d{2}$/.test(v);
+const DAGEN=['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag'];
+const TYPES={werk:'Gewerkt',magazijn:'Magazijn / kantoor',vakantie:'Vakantie / vrij',ziek:'Ziek',feestdag:'Feestdag'};
+const NIGHT={thuis:'Thuis',hotel:'Hotel',wagen:'In de wagen'};
+const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+const mondayOf=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const weekNo=m=>{const t=addDays(m,3),j=new Date(t.getFullYear(),0,4);return {y:t.getFullYear(),w:1+Math.round(((t-j)/864e5-3+(j.getDay()+6)%7)/7)}};
+const wKey=m=>{const {y,w}=weekNo(m);return y+'-W'+String(w).padStart(2,'0')};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dstr=d=>d.getDate()+' '+MON[d.getMonth()];
+const tm=s=>{if(!s)return null;const p=String(s).split(':').map(Number);return isNaN(p[0])||isNaN(p[1])?null:p[0]*60+p[1]};
+const fmt=(m,sign)=>{const s=m<0?'−':(sign&&m>0?'+':'');m=Math.abs(Math.round(m));return s+Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+const cls=m=>m>0?'pos':m<0?'neg':'';
+const isWork=d=>d.type==='werk'||d.type==='magazijn';
+function calcDay(d,cDay){
+  const r={net:0,brk:0,errs:[],filled:false};
+  if(!isWork(d)){r.net=cDay;r.filled=true;return r}
+  ['start','end','drive'].forEach(k=>{if(!validT(d[k]))r.errs.push('Tijd "'+d[k]+'" klopt niet. Typ bijvoorbeeld 0730 of 7:30.')});
+  let s=validT(d.start)?tm(d.start):null,e=validT(d.end)?tm(d.end):null;
+  if(s==null||e==null){if(d.start||d.end)r.errs.push('Vul zowel begin- als eindtijd in.');return r}
+  r.filled=true;if(e<=s)e+=1440;let q=0;
+  (d.breaks||[]).forEach(m=>{m=Number(m)||0;if(m<=0)return;r.brk+=m;if(m>=15)q+=m});
+  if(r.brk>e-s)r.errs.push('Pauze is langer dan de werktijd.');
+  r.net=Math.max(0,e-s-r.brk);
+  const dr=d.type==='werk'&&validT(d.drive)?tm(d.drive):null;
+  if(dr!=null){if(dr>270&&q<45)r.errs.push('Meer dan 4,5 uur gereden: minimaal 45 min pauze verplicht.');
+    if(dr>540&&q<90)r.errs.push('Meer dan 9 uur gereden: nog eens 45 min pauze verplicht (90 min totaal).');
+    if(dr>r.net)r.errs.push('Rijtijd is langer dan de gewerkte tijd.')}
+  return r}
+
+const emptyDay=()=>({type:'werk',plate:'',start:'',end:'',drive:'',breaks:[],night:'thuis',note:''});
+let plates=[],who=null,pin='',contract=40,total=0,monday=mondayOf(new Date()),cur=null,dirty=false,saveT=null,saving=null,busy=false;
+const store={get(){try{return JSON.parse(localStorage.getItem('uren_login')||'null')}catch(_){return null}},set(v){try{v?localStorage.setItem('uren_login',JSON.stringify(v)):localStorage.removeItem('uren_login')}catch(_){}}};
+
+function renderSum(){
+  const {w}=weekNo(monday),cd=contract*60/5;
+  $('#wlbl').innerHTML='Week '+w+'<small>'+esc(dstr(monday)+' – '+dstr(addDays(monday,4))+' '+addDays(monday,4).getFullYear())+'</small>';
+  if(!cur){$('#sum').innerHTML='';return}
+  let net=0,sal=0;cur.days.forEach(d=>{const r=calcDay(d,cd);if(r.filled){net+=r.net;if(isWork(d))sal+=r.net-cd}});
+  const tot=total-(cur.serverSal||0)+sal;
+  $('#sum').innerHTML=`<div><span>Gewerkt</span><b class="num">${fmt(net)}</b></div><div><span>Contract</span><b class="num">${fmt(contract*60)}</b></div><div><span>Saldo week</span><b class="num ${cls(sal)}">${fmt(sal,1)}</b></div><div><span>Saldo totaal</span><b class="num ${cls(tot)}">${fmt(tot,1)}</b></div>`}
+
+function dayHTML(i){
+  const d=cur.days[i],lock=cur.submitted?'disabled':'',r=calcDay(d,contract*60/5),w=d.type==='werk',t=isWork(d);
+  const opts=[...new Set([...plates,d.plate].filter(Boolean))].map(p=>`<option ${p===d.plate?'selected':''}>${esc(p)}</option>`).join('');
+  const br=d.breaks.map((m,j)=>`<div class="brk"><label>Pauze ${j+1}<span class="unit"><input type="number" inputmode="numeric" min="1" max="600" data-i="${i}" data-b="${j}" value="${esc(m)}" ${lock}><em>min</em></span></label><button data-del="${j}" data-i="${i}" aria-label="Pauze verwijderen" ${lock}>✕</button></div>`).join('');
+  const msgs=r.errs.map(e=>`<li class="e">${esc(e)}</li>`).join('')+(w&&r.filled&&!d.drive?'<li class="h">Vul je rijtijd in voor de pauzecontrole.</li>':'');
+  return `<div class="dh"><h2>${DAGEN[i]}<small>${esc(dstr(addDays(monday,i)))}</small></h2>
+  <select data-i="${i}" data-f="type" aria-label="Soort dag" ${lock}>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${d.type===k?'selected':''}>${v}</option>`).join('')}</select>
+  <span class="net num">${r.filled?fmt(r.net):'–'}</span></div>
+  ${t?`<div class="${w?'g3':'g2'}">${w?`<label>Kenteken<select data-i="${i}" data-f="plate" ${lock}><option value="">Kies…</option>${opts}</select></label>`:''}<label>Begintijd<input class="tt" type="text" inputmode="decimal" placeholder="bijv. 0700" maxlength="5" data-i="${i}" data-f="start" value="${esc(d.start)}" ${lock}></label><label>Eindtijd<input class="tt" type="text" inputmode="decimal" placeholder="bijv. 1630" maxlength="5" data-i="${i}" data-f="end" value="${esc(d.end)}" ${lock}></label></div>
+  <div class="blk"><h3>Pauzes <span class="muted num">${fmt(r.brk)} totaal</span></h3>${br}<div class="qb">${[15,30,45].map(m=>`<button data-add="${i}" data-m="${m}" ${lock}>+ ${m} min</button>`).join('')}<button data-add="${i}" data-m="" ${lock}>+ Anders</button></div>${w?`<label style="margin-top:10px">Rijtijd vandaag (uren:minuten)<input class="tt" type="text" inputmode="decimal" placeholder="bijv. 6:30" maxlength="5" data-i="${i}" data-f="drive" value="${esc(d.drive)}" ${lock}></label>`:''}</div>
+  ${w?`<div class="blk"><h3>Overnachting</h3><div class="seg">${Object.entries(NIGHT).map(([k,v])=>`<label><input type="radio" name="n${i}" data-i="${i}" data-f="night" value="${k}" ${d.night===k?'checked':''} ${lock}><span>${v}</span></label>`).join('')}</div></div>`:''}`
+  :`<p class="muted" style="margin:0">Telt neutraal voor je saldo.</p>`}
+  <div class="blk"><label>Opmerking<textarea maxlength="200" data-i="${i}" data-f="note" ${lock}>${esc(d.note)}</textarea></label><div class="cnt"><span id="c${i}">${d.note.length}</span>/200</div></div>
+  ${msgs?`<ul class="chk">${msgs}</ul>`:''}`}
+
+const paintDay=i=>{const el=$('#d'+i);el.innerHTML=dayHTML(i);el.classList.toggle('red',calcDay(cur.days[i],contract*60/5).errs.length>0);renderSum()};
+function render(){
+  $('#days').innerHTML=DAGEN.map((_,i)=>`<article class="day" id="d${i}"></article>`).join('');
+  DAGEN.forEach((_,i)=>paintDay(i));
+  $('#submit').textContent=cur.submitted?'Week heropenen':'Week indienen';$('#submit').disabled=busy}
+
+async function loadWeek(){
+  busy=true;cur=null;$('#days').innerHTML='<div class="card muted">Week laden…</div>';renderSum();$('#saved').textContent='';
+  const k=wKey(monday);
+  try{const r=await run('getWeek',who,pin,k);if(k!==wKey(monday))return;
+    contract=r.contract;total=r.total;
+    cur={days:r.days.map(d=>d?{...emptyDay(),...d}:emptyDay()),submitted:r.submitted};
+    const cd=contract*60/5;cur.serverSal=cur.days.reduce((a,d)=>{const x=calcDay(d,cd);return a+(x.filled&&isWork(d)?x.net-cd:0)},0);
+    busy=false;render()}
+  catch(e){busy=false;$('#days').innerHTML='<div class="card err">'+esc(e.message||'Laden mislukt')+'</div>'}}
+
+function queueSave(){dirty=true;$('#saved').textContent='Niet opgeslagen…';clearTimeout(saveT);saveT=setTimeout(save,1200)}
+async function save(){
+  if(!dirty||!cur)return;clearTimeout(saveT);dirty=false;$('#saved').textContent='Opslaan…';
+  const snap=JSON.parse(JSON.stringify(cur)),k=wKey(monday);
+  saving=run('saveWeek',who,pin,k,iso(monday),snap.days,snap.submitted).then(r=>{
+    if(k===wKey(monday)){total=r.total;cur.serverSal=snap.days.reduce((a,d)=>{const cd=contract*60/5,x=calcDay(d,cd);return a+(x.filled&&isWork(d)?x.net-cd:0)},0);renderSum()}
+    if(!dirty)$('#saved').textContent='Opgeslagen ✓ '+r.saved.slice(11)})
+   .catch(e=>{dirty=true;$('#saved').textContent='Opslaan mislukt: '+(e.message||'geen verbinding')+'. Probeer opnieuw.'});
+  return saving}
+
+$('#days').addEventListener('input',e=>{const el=e.target;if(el.dataset.f!=='note')return;const i=+el.dataset.i;cur.days[i].note=el.value.slice(0,200);$('#c'+i).textContent=cur.days[i].note.length;queueSave()});
+$('#days').addEventListener('change',e=>{
+  const el=e.target,i=+el.dataset.i,f=el.dataset.f||(el.dataset.b!=null?'brk':'');if(!f||f==='note'||cur.submitted)return;
+  const d=cur.days[i];if(el.dataset.b!=null){d.breaks[+el.dataset.b]=Math.max(0,Math.round(+el.value||0))}else if(el.classList.contains('tt')){d[f]=normT(el.value);el.value=d[f]}else d[f]=el.value;
+  if(f==='plate'&&el.value&&i<4)for(let j=i+1;j<5;j++)if(!cur.days[j].plate){cur.days[j].plate=el.value;paintDay(j)}
+  queueSave();paintDay(i)});
+$('#days').addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]'),x=e.target.closest('[data-del]');
+  if(a){const i=+a.dataset.add,m=+a.dataset.m||0;cur.days[i].breaks.push(m);paintDay(i);if(m)queueSave();else{const ins=$('#d'+i).querySelectorAll('.brk input');ins[ins.length-1]?.focus()}}
+  if(x){const i=+x.dataset.i;cur.days[i].breaks.splice(+x.dataset.del,1);paintDay(i);queueSave()}});
+$('#submit').addEventListener('click',()=>{
+  if(!cur)return;
+  if(!cur.submitted){const open=cur.days.filter(d=>!calcDay(d,0).filled).length;
+    if(open){$('#saved').textContent=open+' dag(en) nog leeg. Vul tijden in of kies vakantie/ziek/feestdag.';return}}
+  cur.submitted=!cur.submitted;render();dirty=true;save()});
+const go=async n=>{if(dirty)await save();else if(saving)await saving.catch(()=>{});monday=addDays(monday,7*n);loadWeek()};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+window.addEventListener('beforeunload',e=>{if(dirty){save();e.preventDefault()}});
+
+async function doLogin(name,p,remember,silent){
+  $('#lerr').textContent='';$('#lgo').disabled=true;
+  try{const r=await run('login',name,p);who=r.name;pin=p;contract=r.contract;
+    if(remember)store.set({name,pin:p});
+    $('#login').hidden=true;$('#app').hidden=false;
+    $('#who').innerHTML='Ingelogd als<br><b style="color:var(--ink)"></b><br><button id="out" style="min-height:32px;margin-top:4px;font-size:14px">Uitloggen</button>';
+    $('#who b').textContent=who;$('#out').onclick=()=>{store.set(null);location.reload()};
+    loadWeek()}
+  catch(e){if(silent)store.set(null);$('#login').hidden=false;$('#lerr').textContent=e.message||'Inloggen mislukt'}
+  finally{$('#lgo').disabled=false}}
+$('#lgo').onclick=()=>doLogin($('#lname').value,$('#lpin').value.trim(),$('#lrem').checked);
+$('#lpin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgo').click()});
+
+run('getInit').then(r=>{
+  plates=r.plates;$('#boot').hidden=true;
+  $('#lname').innerHTML=r.names.map(n=>`<option>${esc(n)}</option>`).join('');
+  const s=store.get();
+  if(s&&r.names.includes(s.name))doLogin(s.name,s.pin,true,true);else $('#login').hidden=false;
+}).catch(e=>{$('#boot').textContent='App kon niet laden: '+(e.message||'geen verbinding')});
+}
+</script>
+</body>
+</html>
